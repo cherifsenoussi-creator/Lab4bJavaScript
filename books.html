@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Lab 4b – JSON & jQuery</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+  <h1>Lab 4b Of JavaScript Console Demo</h1>
+  <p>Open DevTools → Console to see outputs (Ctrl+Shift+J / Cmd+Option+J).</p>
+
+  <script>
+    // Load JSON using jQuery
+    $.getJSON('books.json')
+      .done(function(books){
+        // (a) Title of the first book
+        console.log('(a) First book title:', books[0].title);
+
+        // (b) Author of the second book
+        console.log('(b) Second book author:', books[1].author);
+
+        // (c) Genres of all books (flattened)
+        const allGenres = books.flatMap(b => b.genres);
+        console.log('(c) Genres of all books:', allGenres);
+
+        // BONUS (optional): show on the page, not required by lab
+        const out = document.createElement('pre');
+        out.textContent =
+          '(a) ' + books[0].title + '\n' +
+          '(b) ' + books[1].author + '\n' +
+          '(c) ' + allGenres.join(', ');
+        document.body.appendChild(out);
+      })
+      .fail(function(_, status, err){
+        console.error('Failed to load books.json:', status, err);
+      });
+  </script>
+</body>
+</html>
